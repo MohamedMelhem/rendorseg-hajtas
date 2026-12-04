@@ -1,16 +1,17 @@
-import { IsBoolean, IsInt, IsOptional, IsPositive, IsString, Min, MinLength } from "class-validator";
+import { IsBoolean, IsInt, IsOptional, IsPositive, IsString, Matches, Min, MinLength } from "class-validator";
 
 export class CreatePoliceDbDto {
         @IsString({ message: "A Rendszám szöveg kell, hogy legyen" })
-        @MinLength(7, { message: "A Rendszám minimum 7 karakterből áll pl :  XXX-123    PETRI-7" })
+        @Matches(/^[A-Z]{2}-[A-Z]{2}-\d{3}$/, {    message: 'Érvénytelen rendszám! Elvárt formátum: AA-AA-123.',  })
         licencePlate: string;
     
         @IsInt({ message : "Ez alatti érték nem lehet"})
-        @Min(30)
+        @IsPositive()
         speed: number;
     
         @IsInt()
         @IsPositive()
+        @Min(1 ,{message : "Az érték 0, Figyelem!"})
         fine : number;
 
         @IsOptional()

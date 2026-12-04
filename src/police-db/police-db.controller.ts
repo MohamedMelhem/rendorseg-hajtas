@@ -7,6 +7,11 @@ import { UpdatePoliceDbDto } from './dto/update-police-db.dto.js';
 export class PoliceDbController {
   constructor(private readonly policeDbService: PoliceDbService) {}
 
+  @Get('active')
+  findActive(){
+    return this.policeDbService.findActive();
+  }
+
   @Post()
   create(@Body() createPoliceDbDto: CreatePoliceDbDto) {
     return this.policeDbService.create(createPoliceDbDto);
@@ -31,4 +36,5 @@ export class PoliceDbController {
   remove(@Param('id') id: string) {
     return this.policeDbService.remove(+id);
   }
+
 }

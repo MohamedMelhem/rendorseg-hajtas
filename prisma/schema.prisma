@@ -29,8 +29,8 @@ model Cake {
 
 model Gyorshajto{
   id Int @id @default(autoincrement())
-  licensePlate String
+  licencePlate String
   speed Int
   fine Int
-  active Boolean
+  active Boolean @default(true)
 }
